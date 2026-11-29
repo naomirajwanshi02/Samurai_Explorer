@@ -3,7 +3,8 @@
 // and reports it through onPick(id); a tap on empty space reports null.
 
 import * as THREE from 'three';
-import { buildSamurai } from './samurai.js?v=1';
+import { buildSamurai } from './samurai.js?v=2';
+import { paintModel } from './paint.js?v=2';
 
 const HOME = { az: Math.PI + 0.05, el: 0.16, dist: 10.5 };
 const LIM = { elMin: -0.05, elMax: 1.35, dMin: 3.2, dMax: 26 };
@@ -41,6 +42,8 @@ export function mountStage(container, { onPick } = {}){
 
   const shrine = buildSamurai({ aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
   scene.add(shrine);
+  const paint = paintModel(shrine, { aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+  window.__samuraiPaint = paint;
   // a soft shadow on nothing: the figure floats over the live camera, so only its shadow is drawn
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.28 }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(-0.3, -0.02, 0); shadow.receiveShadow = true;

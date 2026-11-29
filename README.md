@@ -14,6 +14,7 @@ while a panel at the top explains it. It sits in the **Scan to Explore** hub as 
 | `index.html`, `js/app.js`, `js/scan.js` | The flow (camera, scan, how-to, viewer) and the MindAR image scanner |
 | `js/samurai.js` | The model, built procedurally in metres straight from picture pixels (`W(px, py, z)`): 33 touchable parts |
 | `js/kit.js` | Procedural textures and small helpers shared with the other projects |
+| `js/paint.js` | Projects the painting onto the mesh and fills the gaps with an inflated shell of its outline (every piece stays a touchable part) |
 | `js/stage.js` | Lights, shadow, camera, turn / pinch / wheel controls, tap picking and the glow on the touched part |
 | `js/data.js` | The sliding notes and the text for every part |
 | `assets/samurai-explorer.jpg` | The illustration: the model is built from it and it is the tracking picture |

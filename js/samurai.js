@@ -8,7 +8,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng, canvasTex, mat, ball } from './kit.js?v=1';
+import { rng, canvasTex, mat, ball } from './kit.js?v=2';
 
 const S = 390;
 export const W = (px, py, z = 0) => new THREE.Vector3((900 - px) / S, (1600 - py) / S, z);
